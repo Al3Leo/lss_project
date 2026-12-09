@@ -4,12 +4,23 @@ from rclpy.node import Node
 from sensor_msgs.msg import Joy
 from geometry_msgs.msg import Twist
 
+from rclpy.qos import QoSProfile, ReliabilityPolicy, HistoryPolicy, DurabilityPolicy
+
+
 
 class DualsenseNode(Node):
     def __init__(self):
         super().__init__('dualsense_node')
         self.get_logger().info('[DualsenseNode]: Started')
-        self.subscriber = self.create_subscription(Joy, '/joy', self.joy_callback, 1) #QoS to 1 due to the answare of Francesco about the realtime and loss of old data
+        
+        qos_profile = QoSProfile(
+            history=HistoryPolicy.KEEP_LAST,
+            depth=1,
+            reliability=ReliabilityPolicy.BEST_EFFORT,
+            durability=DurabilityPolicy.VOLATILE
+        )
+
+        self.subscriber = self.create_subscription(Joy, '/joy', self.joy_callback, qos_profirosle)
         self.publisher_ = self.create_publisher(Twist, '/cmd_vel_lss', 1)
 
     def joy_callback(self, msg): # We assume the use of a sony dualsense
