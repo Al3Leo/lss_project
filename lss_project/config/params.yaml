@@ -1,0 +1,4 @@
+in_poligon_node:
+  ros__parameters:
+    poligon: [(0,0),(10,1),(11,5),(-1,3)] 
+    d_stop_base: 40.0
