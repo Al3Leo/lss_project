@@ -19,7 +19,7 @@ def generate_launch_description():
             }]
         ),
         Node(
-            package='mivia_rover_dualsense_ctl',
+            package='lss_project',
             executable='dualsense_node',
             name='dualsense_node',
             output='screen'

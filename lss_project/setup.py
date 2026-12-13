@@ -25,6 +25,7 @@ setup(
     entry_points={
         'console_scripts': [
             'dualsense_node = lss_project.dualsense_node:main',
+            'in_fence_node = lss_project.in_node:main',
         ],
     },
 )

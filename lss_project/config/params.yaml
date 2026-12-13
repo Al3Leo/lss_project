@@ -1,4 +1,24 @@
-in_poligon_node:
+in_fence_vertices_node:
   ros__parameters:
-    poligon: [(0,0),(10,1),(11,5),(-1,3)] 
-    d_stop_base: 40.0
+
+  
+    # Vertici del recinto convesso in senso antiorario: [x1, y1, x2, y2, ..., xn, yn] (in metri)
+    fence_vertices: [0.0, 0.0, 10.0, 0.0, 10.0, 10.0, 0.0, 10.0]
+
+    # Distanza minima di arresto dal bordo (m), prima del margine legato a qof
+    d_stop_base: 0.40
+
+    # Ampiezza della fascia di rallentamento progressivo prima di D_STOP (m)
+    d_sldw: 0.80
+
+    # Frequenza del loop di controllo e pubblicazione (Hz)
+    rate_hz: 50.0
+
+    # Orizzonte di predizione della posizione futura (s)
+    t_lh: 0.20
+
+    # Timeout watchdog sui topic UWB e joystick (s)
+    t_timeout: 0.50
+
+    # Velocità lineare massima ammessa in avanti e retromarcia (m/s)
+    v_max: 1.5
