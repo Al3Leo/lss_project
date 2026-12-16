@@ -22,6 +22,7 @@ def generate_launch_description():
             package='lss_project',
             executable='dualsense_node',
             name='dualsense_node',
-            output='screen'
+            output='screen',
+            parameters=[config]
         )
     ])
