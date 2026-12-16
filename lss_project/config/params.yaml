@@ -1,3 +1,10 @@
+dualsense_node:
+  ros__parameters:
+    max_linear_velocity: 1
+    max_angular_velocity: 1
+    deadzone: 0.05
+
+
 in_fence_vertices_node:
   ros__parameters:
 
