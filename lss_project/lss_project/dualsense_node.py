@@ -12,15 +12,19 @@ class DualsenseNode(Node):
     def __init__(self):
         super().__init__('dualsense_node')
         self.get_logger().info('[DualsenseNode]: Started')
+
+        self.declare_parameter('max_linear_velocity', 0.7)
+        self.declare_parameter('max_angular_velocity', 0.8)
+        self.declare_parameter('deadzone', 0.1) 
         
-        qos_profile = QoSProfile(
+        qos_profile = QoSProfile( # Without this we introduce lag in the rover movement 
             history=HistoryPolicy.KEEP_LAST,
             depth=1,
             reliability=ReliabilityPolicy.BEST_EFFORT,
             durability=DurabilityPolicy.VOLATILE
         )
 
-        self.subscriber = self.create_subscription(Joy, '/joy', self.joy_callback, qos_profirosle)
+        self.subscriber = self.create_subscription(Joy, '/joy', self.joy_callback, qos_profile)
         self.publisher_ = self.create_publisher(Twist, '/cmd_vel_lss', 1)
 
     def joy_callback(self, msg): # We assume the use of a sony dualsense
@@ -33,20 +37,24 @@ class DualsenseNode(Node):
         l2 = (reverse + 1.0) / 2.0
 
         # max speed - 1 is the real limit but, for now better fly low
-        MAX_LINEAR_VELOCITY = 0.7
-        MAX_ANGULAR_VELOCITY = 0.8
+        MAX_LINEAR_VELOCITY = self.get_parameter('max_linear_velocity').value
+        MAX_ANGULAR_VELOCITY = self.get_parameter('max_angular_velocity').value
+        DEADZONE = self.get_parameter('deadzone').value
 
-        if r2 > 0.05 and l2 > 0.05:
+        if r2 > DEADZONE and l2 > DEADZONE:
             linear_velocity = 0.0
-        elif r2 > 0.05:
+        elif r2 > DEADZONE:
             linear_velocity = -r2 * MAX_LINEAR_VELOCITY
-
-        elif l2 > 0.05:
+        elif l2 > DEADZONE:
             linear_velocity = l2 * MAX_LINEAR_VELOCITY
         else:
             linear_velocity = 0.0
 
-        angular_velocity = steering * MAX_ANGULAR_VELOCITY
+        if abs(steering) < DEADZONE: # Depends on controller state, high dynamic
+            angular_velocity = 0.0
+        else:
+            angular_velocity = steering * MAX_ANGULAR_VELOCITY
+
         self.twist_publish(linear_velocity, angular_velocity)
 
 
